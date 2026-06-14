@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Бронирование — Студенческий театр колледжа</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .booking-form {
+
+            max-width: 640px;
+
+            margin: 3rem auto;
+
+            background: rgb(225, 214, 255);
+
+            padding: 2rem;
+
+            border-radius: 15px;
+
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+
+        }
+
+
+
+        .form-group {
+
+            margin-bottom: 1.5rem;
+
+        }
+
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 0.5rem;
+
+            font-weight: 600;
+
+            color: #333;
+
+        }
+
+
+
+        .form-group input,
+
+        .form-group select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 2px solid #ddd;
+
+            border-radius: 8px;
+
+            font-size: 1rem;
+
+            transition: border-color 0.3s;
+
+        }
+
+
+
+        .form-group input:focus,
+
+        .form-group select:focus {
+
+            outline: none;
+
+            border-color: #667eea;
+
+        }
+
+
+
+        .showtime-info {
+
+            display: none;
+
+            background: white;
+
+            border-radius: 10px;
+
+            padding: 1rem 1.25rem;
+
+            margin-bottom: 1.5rem;
+
+            border-left: 4px solid #667eea;
+
+        }
+
+
+
+        .showtime-info.visible {
+
+            display: block;
+
+        }
+
+
+
+        .showtime-info .info-title {
+
+            margin: 0 0 0.75rem;
+
+            color: #333;
+
+            font-size: 1.05rem;
+
+        }
+
+
+
+        .info-details {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+
+        }
+
+
+
+        .info-details li {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 0.65rem;
+
+            margin: 0.45rem 0;
+
+            color: #444;
+
+        }
+
+
+
+        .info-icon {
+
+            width: 1.4rem;
+
+            flex-shrink: 0;
+
+            text-align: center;
+
+            font-size: 1.05rem;
+
+            line-height: 1;
+
+        }
+
+
+
+        .show-calendar {
+
+            background: white;
+
+            border: 2px solid #ddd;
+
+            border-radius: 10px;
+
+            padding: 1rem;
+
+        }
+
+
+
+        .show-calendar.hidden {
+
+            display: none;
+
+        }
+
+
+
+        .show-calendar.calendar-disabled {
+
+            opacity: 0.55;
+
+            pointer-events: none;
+
+        }
+
+
+
+        .calendar-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 0.75rem;
+
+        }
+
+
+
+        .calendar-header span {
+
+            font-weight: 600;
+
+            color: #333;
+
+            text-transform: capitalize;
+
+        }
+
+
+
+        .calendar-nav {
+
+            width: 2rem;
+
+            height: 2rem;
+
+            border: none;
+
+            border-radius: 6px;
+
+            background: #eef1ff;
+
+            color: #667eea;
+
+            font-size: 1.25rem;
+
+            cursor: pointer;
+
+            line-height: 1;
+
+        }
+
+
+
+        .calendar-nav:hover {
+
+            background: #dce3ff;
+
+        }
+
+
+
+        .calendar-weekdays,
+
+        .calendar-grid {
+
+            display: grid;
+
+            grid-template-columns: repeat(7, 1fr);
+
+            gap: 4px;
+
+            text-align: center;
+
+        }
+
+
+
+        .calendar-weekdays {
+
+            margin-bottom: 6px;
+
+            font-size: 0.75rem;
+
+            font-weight: 600;
+
+            color: #888;
+
+        }
+
+
+
+        .calendar-day {
+
+            aspect-ratio: 1;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: transparent;
+
+            font-size: 0.9rem;
+
+            color: #bbb;
+
+            cursor: default;
+
+        }
+
+
+
+        .calendar-day.available {
+
+            background: #eef1ff;
+
+            color: #445;
+
+            cursor: pointer;
+
+            font-weight: 500;
+
+        }
+
+
+
+        .calendar-day.available:hover {
+
+            background: #dce3ff;
+
+        }
+
+
+
+        .calendar-day.available.selected {
+
+            background: #667eea;
+
+            color: white;
+
+        }
+
+
+
+        .calendar-hint {
+
+            margin: 0.75rem 0 0;
+
+            color: #666;
+
+            font-size: 0.9rem;
+
+            text-align: center;
+
+        }
+
+
+
+        .seat-selection {
+
+            display: grid;
+
+            grid-template-columns: repeat(10, 1fr);
+
+            gap: 5px;
+
+            margin: 1rem 0;
+
+        }
+
+
+
+        .seat {
+
+            aspect-ratio: 1;
+
+            border: 2px solid #ddd;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+
+            transition: all 0.3s;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 0.8rem;
+
+            background: white;
+
+        }
+
+
+
+        .seat:hover:not(.occupied) {
+
+            background: #e0e7ff;
+
+        }
+
+
+
+        .seat.selected {
+
+            background: #667eea;
+
+            color: white;
+
+            border-color: #667eea;
+
+        }
+
+
+
+        .seat.occupied {
+
+            background: #ccc;
+
+            cursor: not-allowed;
+
+            color: #666;
+
+        }
+
+
+
+        .total-price {
+
+            font-size: 1.5rem;
+
+            font-weight: bold;
+
+            color: #667eea;
+
+            text-align: right;
+
+            margin: 1rem 0;
+
+        }
+
+
+
+        .api-status {
+
+            max-width: 640px;
+
+            margin: 1.5rem auto 0;
+
+            padding: 1rem 1.25rem;
+
+            border-radius: 10px;
+
+            font-weight: 500;
+
+        }
+
+
+
+        .api-status.error {
+
+            background: #ffe0e0;
+
+            color: #a11;
+
+            border: 1px solid #f5aaaa;
+
+        }
+
+
+
+        .api-status.success {
+
+            background: #e5f8ea;
+
+            color: #1b6b32;
+
+            border: 1px solid #a8ddb5;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav class="navbar">
+
+            <div class="logo">Студенческий театр колледжа «Современная школа бизнеса»</div>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Главная</a></li>
+
+                <li><a href="news.html">Новости</a></li>
+
+                <li><a href="booking.html" class="active">Бронирование</a></li>
+
+                <li><a href="#contact">Контакты</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+
+    <div class="container">
+
+        <div id="apiStatus" class="api-status" hidden></div>
+
+
+
+        <form class="booking-form" id="bookingForm">
+
+            <h2 style="text-align: center; color: #607bf5; margin-bottom: 2rem;">🎫 Бронирование мест на показ</h2>
+
+
+
+            <div class="form-group">
+
+                <label for="show">Выберите мероприятие</label>
+
+                <select id="show" required>
+
+                    <option value="">-- Выберите --</option>
+
+                </select>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Выберите дату</label>
+
+                <div id="showCalendar" class="show-calendar hidden calendar-disabled">
+
+                    <div class="calendar-header">
+
+                        <button type="button" class="calendar-nav" id="calPrev" aria-label="Предыдущий месяц">‹</button>
+
+                        <span id="calMonthLabel"></span>
+
+                        <button type="button" class="calendar-nav" id="calNext" aria-label="Следующий месяц">›</button>
+
+                    </div>
+
+                    <div class="calendar-weekdays">
+
+                        <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+
+                    </div>
+
+                    <div class="calendar-grid" id="calGrid"></div>
+
+                </div>
+
+                <p class="calendar-hint" id="calHint">Сначала выберите мероприятие</p>
+
+                <input type="hidden" id="showDate" required>
+
+            </div>
+
+
+
+            <div class="showtime-info" id="showtimeInfo">
+
+                <p class="info-title"><strong id="infoShowTitle"></strong></p>
+
+                <ul class="info-details">
+
+                    <li><span class="info-icon" aria-hidden="true">📅</span><span id="infoDate"></span></li>
+
+                    <li><span class="info-icon" aria-hidden="true">🕐</span><span id="infoTime"></span></li>
+
+                    <li><span class="info-icon" aria-hidden="true">🏛</span><span>Актовый зал</span></li>
+
+                    <li><span class="info-icon" aria-hidden="true">💰</span><span>Цена билета: <span id="infoPrice"></span> ₽</span></li>
+
+                </ul>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label>Выберите места (зал — 100 мест)</label>
+
+                <p id="seatsHint" style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">
+
+                    Сначала выберите мероприятие и дату — тогда отобразятся свободные места.
+
+                </p>
+
+                <div class="seat-selection" id="seatMap"></div>
+
+            </div>
+
+
+
+            <div class="total-price">Итого: <span id="totalPrice">0</span> ₽</div>
+
+
+
+            <div class="form-group">
+
+                <label for="name">Ваше имя</label>
+
+                <input type="text" id="name" required>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="email">Email</label>
+
+                <input type="email" id="email" required>
+
+            </div>
+
+
+
+            <div class="form-group">
+
+                <label for="phone">Телефон</label>
+
+                <input type="tel" id="phone" placeholder="+7 (999) 123-45-67" required>
+
+            </div>
+
+
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Забронировать</button>
+
+        </form>
+
+    </div>
+
+
+
+    <footer id="contact">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-section">
+
+                    <h3>Контакты</h3>
+
+                    <p>📞 +7 (999) 123-45-67</p>
+
+                    <p>✉️ info@theatre.ru</p>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h3>Режим работы</h3>
+
+                    <p>Пн-Пт: 10:00 - 20:00</p>
+
+                    <p>Сб-Вс: 12:00 - 22:00</p>
+
+                </div>
+
+                <div class="footer-section">
+
+                    <h3>Соцсети</h3>
+
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+
+                    <a href="https://web.telegram.org" target="_blank" rel="noopener noreferrer">Telegram</a>
+
+                </div>
+
+            </div>
+
+            <p class="copyright">© 2026. Студенческий театр колледжа</p>
+
+        </div>
+
+    </footer>
+
+
+
+    <script src="script.js?v=4"></script>
+
+</body>
+
+</html>
+

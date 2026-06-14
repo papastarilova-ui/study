@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Новости — Студенческий театр колледжа</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Студенческий театр колледжа «Современная школа бизнеса»</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="news.html" class="active">Новости</a></li>
+                <li><a href="booking.html">Бронирование</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="news-page">
+        <div class="container">
+            <h1>Новости театрального кружка</h1>
+            <p class="news-page-intro">Анонсы показов, набор в труппу и статьи об истории студенческого театра</p>
+
+            <div id="newsList" class="news-list">
+                <p class="news-loading">Загрузка новостей...</p>
+            </div>
+
+            <article id="newsArticle" class="news-article-full hidden">
+                <button type="button" class="btn btn-secondary news-back-btn" id="newsBackBtn">← К списку новостей</button>
+                <div id="newsArticleContent"></div>
+            </article>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📞 +7 (999) 123-45-67</p>
+                    <p>✉️ studtheatre@college.ru</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Репетиции</h3>
+                    <p>Ср, Пт: 16:30 — 19:00</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Соцсети</h3>
+                    <a href="https://vk.com" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+                    <a href="https://web.telegram.org" target="_blank" rel="noopener noreferrer">Telegram</a>
+                </div>
+            </div>
+            <p class="copyright">© 2026. Студенческий театр колледжа</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
